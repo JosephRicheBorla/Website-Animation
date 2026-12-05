@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>PC Gear Runway</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header><span class="brand">PC <i>GEAR</i></span><button id="bagbtn">Pickup list: <span id="cnt">0</span></button>
+    </header>
+    <main class="app">
+        <section class="left">
+            <div class="head">
+                <h1>Pick your gear.</h1>
+                <p>Six PC picks on a turning stage. Click one to see what it does and what it costs.</p>
+            </div>
+            <div id="stage" tabindex="0" role="region" aria-roledescription="carousel"
+                aria-label="PC products, use arrow keys or swipe to change">
+                <div id="acts"></div>
+                <p class="hint">Drag, swipe or click a product</p>
+            </div>
+            <div class="ctl">
+                <button class="ic" id="prev" aria-label="Previous product"><svg viewBox="0 0 26 14">
+                        <path d="M25 7H1M7 1L1 7l6 6" />
+                    </svg></button>
+                <div id="ticks"></div>
+                <button class="ic on" id="auto" aria-pressed="true" aria-label="Autoplay"><svg class="pl"
+                        viewBox="0 0 24 24">
+                        <path d="M7 4.5v15l12.5-7.5z" />
+                    </svg><svg class="pa" viewBox="0 0 24 24">
+                        <path d="M6.5 4.5h3.5v15H6.5zM14 4.5h3.5v15H14z" />
+                    </svg></button>
+                <button class="ic" id="next" aria-label="Next product"><svg viewBox="0 0 26 14">
+                        <path d="M1 7h24M19 1l6 6-6 6" />
+                    </svg></button>
+            </div>
+        </section>
+        <aside class="panel" aria-live="polite">
+            <div class="pin in" id="pin">
+                <div class="top">
+                    <p class="cat" id="cat" style="--i:0"></p>
+                    <h2 id="nm" style="--i:1"></h2>
+                    <p class="stock" id="stk" style="--i:2"></p>
+                    <div class="price" id="pr" style="--i:3"></div>
+                    <div class="zone" role="group" aria-label="Pickup area" style="--i:4"><button data-z="c">City
+                            stores</button><button data-z="p">Province stores</button></div>
+                    <p class="stores" id="sto" style="--i:5"></p>
+                </div>
+                <p class="note">Final price depends on the store you choose for pickup.</p>
+                <ul class="specs" id="sp"></ul>
+                <button class="cta" id="cta">Add to pickup list</button>
+            </div>
+        </aside>
+    </main>
+    <dialog id="dlg">
+        <h3>Your pickup list</h3>
+        <ul id="lst"></ul><button id="x" class="cta" style="margin-top:16px">Close</button>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js" type="module"></script>
+</body>
+
+</html>
